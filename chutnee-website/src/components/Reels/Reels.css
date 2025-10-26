@@ -1,0 +1,51 @@
+.reels-section {
+  background-color: var(--color-white);
+}
+
+.reels-subtitle {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.reel-item {
+  position: relative; /* Already on zoom-hover-container */
+  cursor: pointer;
+  aspect-ratio: 9 / 16; /* Vertical reel aspect ratio */
+}
+
+.reel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.reel-item:hover .reel-overlay {
+  opacity: 1;
+}
+
+.reel-play-icon {
+  font-size: 3rem;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .reels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

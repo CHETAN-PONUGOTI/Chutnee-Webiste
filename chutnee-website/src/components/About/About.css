@@ -1,0 +1,47 @@
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-content h2 {
+  text-align: left;
+  font-size: 2.2rem;
+  line-height: 1.3;
+}
+
+.about-media {
+  position: relative;
+  cursor: pointer;
+}
+
+.about-media img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.about-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s ease;
+}
+
+.about-media:hover .about-play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+  .about-content h2 {
+    text-align: center;
+    font-size: 2rem;
+  }
+}

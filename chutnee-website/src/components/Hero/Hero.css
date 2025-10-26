@@ -1,0 +1,112 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-size: cover;
+  height: 100vh;
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+.hero:hover {
+  transform: scale(1.2);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-panel {
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  /* This class name is from index.css, which holds the hover logic */
+  /* Make sure .zoom-hover-container is on this element */
+  overflow: hidden; 
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  /* This class name is from index.css, which holds the hover logic */
+  /* Make sure .zoom-hover-image is on this element */
+  transition: transform 0.4s ease-out;
+}
+
+/* This is the hover effect. It works by targeting the classes */
+.zoom-hover-container:hover .zoom-hover-image {
+  transform: scale(1.1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.panel-left h1 {
+  font-size: 3rem;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.center-content h3 {
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.center-content p {
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr; /* Stack panels */
+    height: auto;
+    padding-left: 7%;
+    padding-right: 7%;
+    padding-top: 90px !important; 
+  }
+
+  .hero-panel {
+    min-height: 40vh;
+  }
+
+  .panel-left h1 {
+    font-size: 2.5rem;
+  }
+
+  .panel-right {
+    display: none; /* Hide 3rd panel on mobile */
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 75px !important;
+  }
+  .hero-panel {
+    min-height: 50vh;
+  }
+  .hero-buttons {
+    flex-direction: column;
+  }
+}
